@@ -1,0 +1,6 @@
+transformers>=4.42.0
+torch
+accelerate
+sentencepiece
+huggingface_hub
+python-dotenv
