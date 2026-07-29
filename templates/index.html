@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediAssist AI — AI Healthcare Assistant</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Marked.js for Markdown Rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Custom Scripts -->
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <h2>🏥 MediAssist AI</h2>
+
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+
+            </div>
+
+            <button id="newChat">
+                <span>+</span> New Chat
+            </button>
+
+            <!-- Chat History List -->
+
+            <div class="chat-history-list" id="chatHistoryList">
+
+                <!-- Saved chats will be loaded here -->
+
+            </div>
+
+            <div class="role-box">
+
+                <label for="role">User Role</label>
+
+                <select id="role">
+
+                    <option value="Patient">Patient</option>
+
+                    <option value="Doctor">Doctor</option>
+
+                    <option value="Nurse">Nurse</option>
+
+                    <option value="Medical Student">Medical Student</option>
+
+                </select>
+
+            </div>
+
+            <div class="file-upload-box">
+
+                <label for="fileInput" class="file-upload-btn">
+                    <span>📎</span> Upload File
+                </label>
+
+                <input type="file" id="fileInput" accept=".txt,.pdf,.md,.csv" style="display: none;">
+
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <span class="file-name"></span>
+                    <button class="file-remove" id="fileRemove">✕</button>
+                </div>
+
+            </div>
+
+            <div class="info">
+
+                <h4>Model</h4>
+
+                <p>TinyLlama 1.1B</p>
+
+                <h4 style="margin-top: 8px;">Status</h4>
+
+                <p style="display: flex; align-items: center; gap: 6px;">
+                    <span class="status-dot"></span>
+                    Online
+                </p>
+
+                <h4 style="margin-top: 8px;">Theme</h4>
+
+                <p id="currentTheme">Dark</p>
+
+            </div>
+
+        </aside>
+
+        <!-- Chat Area -->
+
+        <main class="chat-area">
+
+            <header>
+
+                <h1>AI Healthcare Assistant</h1>
+
+                <p>Powered by Hugging Face Transformers & Prompt Engineering</p>
+
+            </header>
+
+            <div id="chatBox" class="chat-box">
+
+                <!-- Messages will be dynamically inserted here -->
+
+            </div>
+
+            <div class="suggestions">
+
+                <!-- Suggestion buttons will be dynamically inserted here -->
+
+            </div>
+
+            <div class="input-area">
+
+                <input
+                    id="message"
+                    type="text"
+                    placeholder="Ask your medical question... (e.g., What are the symptoms of diabetes?)"
+                    autocomplete="off"
+                >
+
+                <button id="sendBtn">
+                    <span>📤</span> Send
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

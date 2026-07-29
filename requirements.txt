@@ -1,6 +1,10 @@
-transformers>=4.42.0
+flask
+transformers==4.57.1
 torch
 accelerate
 sentencepiece
 huggingface_hub
 python-dotenv
+ipykernel
+jupyter
+PyPDF2
